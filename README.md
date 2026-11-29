@@ -238,6 +238,7 @@ hosttest/build.sh
 ## Credits and licence
 
 - pico-robocop, and the [pico_shared](https://github.com/PicoPlus-devel/pico_shared) framework it is built on: [Frank Hoedemakers](https://github.com/fhoedemakers), who also maintains the sister projects listed at the top of this README.
+- RoboCop on the RP2350: Liu Szuping ([szuping](https://github.com/szuping)) ported RoboCop to the RP2350 first and shared his port, pico_robocop, with me. His notes and measurements were a reference for this emulator, which was written separately.
 - dec0 driver and the BAC06 and MXC06 video devices: the MAME project, by Bryan McPhail and David Haywood. MB8421 dual-port RAM: hap and AJR. HuC6280 CPU core: Bryan McPhail. 65C02 CPU core: Olivier Galibert. MSM6295: Mirko Buffoni and Aaron Giles. The SSG of the YM2203: Aaron Giles's ymfm, by way of pico-1943. These parts are under the BSD-3-Clause licence.
 - YM2203 FM emulation: MAME's `fm.cpp` (MAME 0.229), by Jarek Burczynski and Tatsuyuki Satoh, by way of pico-1943; GPL-2.0-or-later.
 - YM3812 emulation: emu8950, by Mitsutaka Okazaki, with the fast rendering for the RP2040 and RP2350 by Graham Sanderson, by way of pico-doom; MIT licence.
