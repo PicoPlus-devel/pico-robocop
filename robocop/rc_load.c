@@ -180,3 +180,116 @@ out:
             free_fn(out[p]);
     return got;
 }
+
+/* ---------------------------------------------------------------------------
+ * A window of a part at a time (the flash store, pico_shared's
+ * flashstore_core.h), the same bytes as rc_load's: the regions are zero where
+ * no file is; the program's word k is (even[k] << 8) | odd[k]; a row of 8
+ * pixels of the graphics comes from the byte at the same place of each
+ * quarter of its region (the four bit planes): the four slices go after the
+ * window, in order, for convert_chars / convert_tiles16.
+ * ------------------------------------------------------------------------ */
+void rc_part_sizes(rc_set_id_t set, int v, uint32_t *sizes)
+{
+    (void)v;
+    const rc_set_info_t *s = &rc_sets[set];
+    for (int p = 0; p < RC_P_COUNT; p++)
+        sizes[p] = 0;
+    sizes[RC_P_MAIN] = 2 * s->region_size[RC_R_MAIN_EVEN];
+    sizes[RC_P_SOUND] = s->region_size[RC_R_SOUND];
+    sizes[RC_P_SUB] = s->region_size[RC_R_SUB];
+    sizes[RC_P_CHARS] = s->region_size[RC_R_CHARS];
+    sizes[RC_P_TILES1] = s->region_size[RC_R_TILES1];
+    sizes[RC_P_TILES2] = s->region_size[RC_R_TILES2];
+    sizes[RC_P_SPRITES] = s->region_size[RC_R_SPRITES];
+    sizes[RC_P_OKI] = s->region_size[RC_R_OKI];
+}
+
+typedef struct
+{
+    const rc_set_info_t *s;
+    rc_files_t want;
+} files_ctx_t;
+
+/* file i: its region (the key), in one run from its offset (no file of these
+ * sets is loaded in two halves) */
+static int file_runs(void *ctx, int i, uint32_t *size, uint32_t *crc, fs_run_t *runs)
+{
+    const files_ctx_t *c = (const files_ctx_t *)ctx;
+    if (!(c->want >> i & 1))
+        return 0;
+    const rc_romfile_t *f = &c->s->files[i];
+    *size = f->size;
+    *crc = f->crc;
+    runs[0] = (fs_run_t){f->region, 0, f->size, f->offset};
+    return 1;
+}
+
+int rc_load_window(rc_set_id_t set, int v, const fs_reader_t *rd, const fs_locs_t *locs, fs_stream_t *st,
+                   const uint8_t *extra, int part, uint32_t ofs, uint32_t size, uint8_t *buf)
+{
+    (void)extra;
+    const rc_set_info_t *s = &rc_sets[set];
+    uint32_t sizes[RC_P_COUNT];
+    rc_part_sizes(set, v, sizes);
+    if (part < 0 || part >= RC_P_COUNT || !size || ofs + size > sizes[part])
+        return 0;
+    fs_window_t w;
+    memset(&w, 0, sizeof(w));
+    uint8_t *raw = NULL;
+    int tiles16 = 0;
+    switch (part)
+    {
+    case RC_P_MAIN:
+        if ((ofs | size) & 1)
+            return 0;
+        memset(buf, 0, size);
+        w.want[0] = (fs_want_t){RC_R_MAIN_EVEN, ofs / 2, (ofs + size) / 2, buf + 1, 2, 0};
+        w.want[1] = (fs_want_t){RC_R_MAIN_ODD, ofs / 2, (ofs + size) / 2, buf, 2, 0};
+        w.nwant = 2;
+        break;
+    case RC_P_SOUND:
+    case RC_P_SUB:
+    case RC_P_OKI:
+    {
+        const int r = part == RC_P_SOUND ? RC_R_SOUND : part == RC_P_SUB ? RC_R_SUB : RC_R_OKI;
+        memset(buf, 0, size);
+        w.want[0] = (fs_want_t){r, ofs, ofs + size, buf, 1, 0};
+        w.nwant = 1;
+        break;
+    }
+    case RC_P_CHARS:
+    case RC_P_TILES1:
+    case RC_P_TILES2:
+    case RC_P_SPRITES:
+    {
+        const int r = part == RC_P_CHARS     ? RC_R_CHARS
+                      : part == RC_P_TILES1  ? RC_R_TILES1
+                      : part == RC_P_TILES2  ? RC_R_TILES2
+                                             : RC_R_SPRITES;
+        tiles16 = part != RC_P_CHARS;
+        if ((ofs | size) & (tiles16 ? 127 : 31))
+            return 0;
+        const uint32_t q = s->region_size[r] / 4, n = size / 4;
+        raw = buf + size;
+        memset(raw, 0, size);
+        for (int k = 0; k < 4; k++)
+            w.want[k] = (fs_want_t){r, k * q + ofs / 4, k * q + ofs / 4 + n, raw + k * n, 1, 0};
+        w.nwant = 4;
+        break;
+    }
+    default:
+        return 0;
+    }
+    files_ctx_t c = {s, rc_variant_files(set, v)};
+    w.file = file_runs;
+    w.ctx = &c;
+    w.nfiles = s->nfiles;
+    if (!fs_window_fill(&w, rd, locs, st))
+        return 0;
+    if (raw && tiles16)
+        convert_tiles16(raw, size, (uint32_t *)buf);
+    else if (raw)
+        convert_chars(raw, size, (uint32_t *)buf);
+    return 1;
+}

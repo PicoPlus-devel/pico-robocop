@@ -27,7 +27,8 @@ COMMON=(
   -DUSE_EMU8950_OPL=1 -DEMU8950_NO_RATECONV=1 -DEMU8950_NO_TLL=1 -DEMU8950_NO_WAVE_TABLE_MAP=1
   -DEMU8950_NO_FLOAT=1 -DEMU8950_NO_TIMER=1 -DEMU8950_NO_TEST_FLAG=1 -DEMU8950_SIMPLER_NOISE=1
   -DEMU8950_SHORT_NOISE_UPDATE_CHECK=1 -DEMU8950_LINEAR_SKIP=1 -DEMU8950_LINEAR_END_OF_NOTE_OPTIMIZATION=1
-  -DEMU8950_NO_PERCUSSION_MODE=1 -DEMU8950_LINEAR=1 -DEMU8950_SLOT_RENDER=1 -fms-extensions -I robocop -I robocop/emu8950 -I robocop/musashi -I third_party/miniz
+  -DEMU8950_NO_PERCUSSION_MODE=1 -DEMU8950_LINEAR=1 -DEMU8950_SLOT_RENDER=1 -fms-extensions
+  -I robocop -I robocop/emu8950 -I robocop/musashi -I third_party/miniz -I pico_shared
   -DMINIZ_NO_STDIO -DMINIZ_NO_TIME -DMINIZ_NO_ARCHIVE_APIS -DMINIZ_NO_DEFLATE_APIS
   -DMINIZ_NO_ZLIB_APIS -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES
 )
@@ -45,6 +46,8 @@ C_SRC=(
   robocop/rc_sound.c
   robocop/rc_input.c
   robocop/romload.c
+  robocop/rc_flash.c
+  pico_shared/flashstore_core.c
   robocop/r65c02.c
   robocop/ym2203.c
   robocop/ym_ssg.c
