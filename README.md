@@ -89,7 +89,7 @@ Copy the set to its folder in either form:
 - **The zip as it is**: `robocop.zip`. Merged, split and non-merged sets all work. In MAME's merged zip the clones are in subfolders of the archive; they are found there. A split clone set, such as `robocopu.zip`, needs its parent's zip, `robocop.zip`, in the same folder.
 - **The files, unzipped.** Subfolders named after the set or its clones (`robocop`, `robocopw`, ...), which unzipping commonly produces, are searched as well.
 
-Files are recognised by their size and CRC32, so their names do not matter, and a corrupt or different file is never loaded. The two PROMs of the set are not needed. The board creates the folder on first start.
+Files are recognised by their size and CRC32, so a corrupt or different file is never loaded, and their names do not matter. Unzipped files under their MAME names, as updateAll installs them, are found faster: their CRC32 is checked when the game is started rather than when the board starts. The two PROMs of the set are not needed. The board creates the folder on first start.
 
 **updateAll installs the set.** `updateAll.exe`, a program for Windows 10 and 11, is included in every release of pico-robocop, among the files at the end of the release page. It runs on a computer with the SD card inserted: it takes `robocop.zip` from a folder of your choice, or downloads it when it is not there, and writes the set, unzipped, into `/roms/arcade/ROBOCOP`. It installs the World version, revision 4, `robocop`. It is a single file and needs no installation. The program is not signed, so Windows may show "Windows protected your PC" the first time it is started; select **More info**, then **Run anyway**.
 
