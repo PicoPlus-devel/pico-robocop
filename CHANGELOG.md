@@ -13,6 +13,10 @@ An emulator of the arcade game RoboCop (Data East, 1988), for RP2350 boards with
 
 # Changelog
 
+## v0.1.1
+
+- Fix: in v0.1 the game did not start. The board found the game's files but still showed "No complete ROM set found".
+
 ## v0.1
 
 - First release: *RoboCop*, from MAME's ROM set, with music, sound effects and voices.
