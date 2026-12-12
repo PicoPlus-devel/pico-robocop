@@ -193,9 +193,10 @@ On the Fruit Jam with the [Touch Deck](#fruit-jam-touch-deck) (HW_CONFIG 19), th
 
 | Controller | What works |
 | --- | --- |
-| USB gamepad (XInput, DualShock 4 / DualSense, generic HID, 8BitDo) | Everything. Buttons are read by position; see [In-game controls](#in-game-controls). |
-| USB keyboard | Everything: the arrow keys move, **X** attacks, **Z** jumps, **C** or **V** also attack, **S** is Start and **A** is Coin. In the menus, Enter selects and Esc goes back. |
-| NES or SNES controller on the GPIO port | Everything. |
+| USB gamepad (XInput, DualShock 4 / DualSense, generic HID, 8BitDo) | Everything. The *Button Layout* setting chooses the buttons; see [In-game controls](#in-game-controls). |
+| USB keyboard | Everything: the arrow keys move, **Z**, **C** or **V** attacks, **X** jumps, **S** is Start and **A** is Coin. In the menus, Enter selects and Esc goes back. |
+| SNES controller on the GPIO port | Everything. |
+| NES controller (USB or GPIO port) | Everything: **B** attacks and **A** jumps. |
 | Wii Classic / SNES-Classic-mini pad (I2C port) | Everything, with the same button labels as the SNES controller. Player 1 only. |
 
 Two players take turns, each with a controller. The first USB controller or keyboard, the controller on the first GPIO port and the Wii Classic controller are combined into player 1; the second USB controller and the controller on the second GPIO port into player 2.
@@ -206,20 +207,27 @@ Two players take turns, each with a controller. The first USB controller or keyb
 
 The RoboCop cabinet has an eight-way joystick and two buttons for each player, attack and jump.
 
+On a NES controller, **B** attacks and **A** jumps. On a controller with four face buttons (SNES, Xbox, PlayStation, Wii Classic), the *Button Layout* setting in the settings menu chooses the buttons, as in pico-infonesPlus. **NES**, the default, uses them as a NES controller: the bottom button attacks and the right one jumps. **SNES** uses them as SNES games do: the left button attacks and the bottom one jumps. In both layouts the other two buttons attack as well. All arcade games share the setting.
+
+| Action | NES controller | Button Layout SNES | Button Layout NES | Keyboard |
+| --- | --- | --- | --- | --- |
+| Attack | B | Y, A or X | B, Y or X | Z, C or V |
+| Jump | A | B | A | X |
+
+The two layout columns name the buttons as on a SNES controller. On an Xbox pad, SNES Y, B, A and X are X, A, B and Y; on a PlayStation pad they are Square, Cross, Circle and Triangle.
+
 | Action | SNES / Wii Classic | Xbox pad | PlayStation pad | Keyboard |
 | --- | --- | --- | --- | --- |
 | Move | D-pad | D-pad | D-pad | Arrow keys |
-| Attack | A (right-hand face button), X or Y | B, X or Y | Circle, Triangle or Square | X, C or V |
-| Jump | B (bottom face button) | A | Cross | Z |
 | 1 player start | Start | Menu | Options | S |
 | 2 player start | Start on the second controller | Menu on the second controller | Options on the second controller | - |
 | Insert a coin | Select (on release) | View | Share | A |
 | Frame rate display on/off | Start + A | Menu + B | Options + Circle | S + X |
 | Settings menu | Select + Start | View + Menu | Share + Options | A + S |
 
-A coin is inserted when SELECT is released, and only when no other button was pressed while it was held, so opening the settings menu does not insert a coin. Each controller's SELECT feeds its own coin slot. While START is held, A switches the frame rate display (in the left border) on or off. A has a rapid fire setting.
+A coin is inserted when SELECT is released, and only when no other button was pressed while it was held, so opening the settings menu does not insert a coin. Each controller's SELECT feeds its own coin slot. While START is held, A switches the frame rate display (in the left border) on or off. The attack has a rapid fire setting, *Rapid Fire on B*, named after the NES controller's button; it applies to the first button listed for the attack in each column above.
 
-**SELECT + START** opens the settings menu while the game keeps its state. It offers the screen mode (with or without scanlines) and the scanline type, the frame rate display, audio on/off, rapid fire on A, the external audio output on boards that have one, the volume and the NeoPixel VU meter on the Fruit Jam, *Reset Game*, the controller test screen, [USB drive mode](#usb-drive-mode), BOOTSEL mode, the overscan fix for the menus and the [DIP switches](#dip-switches) of the game. When started from pico-bootLoader, it also offers *Return to boot loader*. Changes are only applied when **SAVE** is selected.
+**SELECT + START** opens the settings menu while the game keeps its state. It offers the screen mode (with or without scanlines) and the scanline type, the frame rate display, audio on/off, the button layout, rapid fire on B, the external audio output on boards that have one, the volume and the NeoPixel VU meter on the Fruit Jam, *Reset Game*, the controller test screen, [USB drive mode](#usb-drive-mode), BOOTSEL mode, the overscan fix for the menus and the [DIP switches](#dip-switches) of the game. When started from pico-bootLoader, it also offers *Return to boot loader*. Changes are only applied when **SAVE** is selected.
 
 ### DIP switches
 
