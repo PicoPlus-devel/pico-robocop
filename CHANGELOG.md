@@ -1,6 +1,6 @@
 # pico-robocop
 
-An emulator of the arcade game RoboCop (Data East, 1988), for RP2350 boards with HDMI output.
+An emulator of the arcade game RoboCop (Data East, 1988), for RP2350 boards with HDMI output. Besides HDMI, LCD screens are supported, starting with the Fruit Jam Touch Deck.
 
 # General Info
 
