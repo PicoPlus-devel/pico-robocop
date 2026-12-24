@@ -1,8 +1,8 @@
 # pico-robocop
 
-**v0.2** adds support for the Adafruit Fruit Jam Touch Deck and a *Button Layout* setting, extends the volume setting to more boards, and lets USB controllers recover by themselves when they briefly stop responding.
+**v0.2.1** adds support for the PicoPocket and PicoPocket Royale handhelds.
 
-An emulator of the arcade game RoboCop (Data East, 1988), for RP2350 boards with HDMI output. Besides HDMI, LCD screens are supported, starting with the Fruit Jam Touch Deck.
+An emulator of the arcade game RoboCop (Data East, 1988), for RP2350 boards with HDMI output. Besides HDMI, LCD screens are supported, starting with the Fruit Jam Touch Deck and the PicoPocket handhelds.
 
 # General Info
 
@@ -11,9 +11,13 @@ An emulator of the arcade game RoboCop (Data East, 1988), for RP2350 boards with
 [See the readme for the supported boards, the game data and the controls](https://github.com/PicoPlus-devel/pico-robocop#readme)
 
 > [!IMPORTANT]
-> An **RP2350** board with HSTX video output is required: the Adafruit Fruit Jam, a Pimoroni Pico Plus 2 or Raspberry Pi Pico 2, the Murmulator M2, the Adafruit Feather RP2350 with HSTX port, the Olimex RP2040-PICO-PC with a Pico Plus 2 or Pico 2, the Pico Computer 3 or the PCB for the Waveshare RP2350-PiZero. PSRAM is optional: without it, the game runs from the board's flash. The original RP2040 (Pico 1) is not supported.
+> An **RP2350** board with HSTX video output or an LCD is required: the Adafruit Fruit Jam, a Pimoroni Pico Plus 2 or Raspberry Pi Pico 2, the Murmulator M2, the Adafruit Feather RP2350 with HSTX port, the Olimex RP2040-PICO-PC with a Pico Plus 2 or Pico 2, the Pico Computer 3, the PCB for the Waveshare RP2350-PiZero or the PicoPocket handhelds with a Pico 2. PSRAM is optional: without it, the game runs from the board's flash. The original RP2040 (Pico 1) is not supported.
 
 # Changelog
+
+## v0.2.1
+
+- **PicoPocket and PicoPocket Royale.** The game now runs on these handhelds with a Raspberry Pi Pico 2, with their own display, buttons and speaker, standalone or started from pico-bootLoader. It is copied into the handheld's flash the first time it starts. See [PicoPocket and PicoPocket Royale](https://github.com/PicoPlus-devel/pico-robocop#picopocket-and-picopocket-royale) in the readme.
 
 ## v0.2
 
@@ -21,10 +25,6 @@ An emulator of the arcade game RoboCop (Data East, 1988), for RP2350 boards with
 - **USB controllers.** A USB controller that briefly stopped responding stayed unresponsive until it was plugged in again. It now recovers by itself.
 - **Button layout.** A NES controller now attacks with B and jumps with A. Controllers with four face buttons follow the new *Button Layout* setting, as in pico-infonesPlus. NES, the default, attacks with the bottom button and jumps with the right one. SNES attacks with Y and jumps with B. Rapid fire follows the attack button and is now called *Rapid Fire on B*.
 - **Volume.** *Fruit Jam Volume Control* in the settings menu is now called *Volume* and also sets the level of the Feather RP2350 with the TLV320DAC3100 and the audio jack of the Olimex RP2040-PICO-PC. A short tune plays while it is selected, so you can hear the level.
-
-## v0.1.1
-
-- Fix: in v0.1 the game did not start. The board found the game's files but still showed "No complete ROM set found".
 
 ## previous changes
 
@@ -35,7 +35,7 @@ See [HISTORY.md](https://github.com/PicoPlus-devel/pico-robocop/blob/main/HISTOR
 
 The ROM set installer for Windows: [updateAll.exe](https://github.com/PicoPlus-devel/pico-robocop/releases/latest/download/updateAll.exe)
 
-Binaries for each configuration are listed below. Only RP2350-based boards with HSTX video output are supported.
+Binaries for each configuration are listed below. Only RP2350-based boards with HSTX video output or an LCD are supported.
 
 Wiring and assembly are the same as for the NES emulator; see the [pico-infonesPlus documentation](https://github.com/PicoPlus-devel/pico-infonesPlus#setup) for the RP2350 boards listed below.
 
@@ -45,6 +45,7 @@ Wiring and assembly are the same as for the NES emulator; see the [pico-infonesP
 |:--|:--|
 | Adafruit Fruit Jam | [picoRoboCop_AdafruitFruitJam_arm_piousb.uf2](https://github.com/PicoPlus-devel/pico-robocop/releases/latest/download/picoRoboCop_AdafruitFruitJam_arm_piousb.uf2) |
 | Adafruit Fruit Jam with the Fruit Jam Touch Deck | [picoRoboCop_AdafruitFruitJamTouchDeck_arm_piousb.uf2](https://github.com/PicoPlus-devel/pico-robocop/releases/latest/download/picoRoboCop_AdafruitFruitJamTouchDeck_arm_piousb.uf2) |
+| PicoPocket and PicoPocket Royale with a Pico 2 | [picoRoboCop_PicoPocket_arm.uf2](https://github.com/PicoPlus-devel/pico-robocop/releases/latest/download/picoRoboCop_PicoPocket_arm.uf2) |
 | Adafruit Feather RP2350 with TLV320DAC3100 | [picoRoboCop_AdafruitFeatherRP2350_TLV320DAC3100_arm_piousb.uf2](https://github.com/PicoPlus-devel/pico-robocop/releases/latest/download/picoRoboCop_AdafruitFeatherRP2350_TLV320DAC3100_arm_piousb.uf2) |
 
 ### Breadboard

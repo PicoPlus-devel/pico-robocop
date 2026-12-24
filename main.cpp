@@ -46,6 +46,8 @@ FRENS_ATTRACT_DIRS("/roms/arcade/ROBOCOP");
 #include "FrensFonts.h"
 #include "flashstore.h"
 #include "gamepad.h"
+#include "gpio_gamepad.h"
+#include "pwm_audio.h"
 #include "menu.h"
 #include "menu_settings.h"
 #include "nespad.h"
@@ -1062,6 +1064,19 @@ static void enterSets()
 #define AUDIO_TRIM_BAND 192 // drift tolerated before a frame is trimmed
 #define HSTX_CUSHION 32     // ~0.7 ms, 8 packets
 
+// Whether the HDMI queue has run dry, for HSTX_CUSHION. On a board whose sound goes only to
+// the PWM output (the PicoPocket handhelds: an SPI LCD without an I2S DAC),
+// hstx_di_queue_get_level() is always 0, and a cushion in every frame would leave a gap of
+// silence in the sound each frame; there the PWM ring's own level stands in for it.
+static inline bool hdmiQueueEmpty()
+{
+#if FRENS_LCD && !EXT_AUDIO_IS_ENABLED && PWM_AUDIO_IS_ENABLED
+    return pwm_audio_queued_frames() == 0;
+#else
+    return hstx_di_queue_get_level() == 0;
+#endif
+}
+
 static inline int16_t applyGain(int x, int gainQ8)
 {
     int32_t v = (x * gainQ8) >> 8;
@@ -1121,7 +1136,7 @@ static void __noinline __not_in_flash_func(pushAudio)(const int16_t *buf, int n)
         if (lvl > diLevelMax)
             diLevelMax = lvl;
 #endif
-        if (hstx_di_queue_get_level() == 0)
+        if (hdmiQueueEmpty())
         {
             for (int i = 0; i < HSTX_CUSHION; i++)
                 hstx_push_audio_sample(0, 0);
@@ -1711,6 +1726,9 @@ static void readPads(uint16_t wii, uint32_t *p1, uint32_t *p2, uint32_t *g1, uin
 #if NES_PIN_CLK_1 != -1
     add(b, gb, nespadGameBits(nespad_states_ext[1], nespad_padtype[1]), nespad_padtype[1] == NESPAD_TYPE_SNES);
 #endif
+    // The handheld's own buttons (HW_CONFIG 20, FRENS_GPIO_GAMEPAD): player 1, with two face
+    // buttons, as a NES pad. 0 on a board without them.
+    add(a, ga, io::readGpioGamePad(), false);
     uint32_t w = 0;
     if (wii & (1u << 0)) w |= B::A;
     if (wii & (1u << 1)) w |= B::B;

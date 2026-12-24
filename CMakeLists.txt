@@ -39,10 +39,10 @@ if(PICO_PLATFORM STREQUAL "rp2040")
     message(FATAL_ERROR
         "picoRoboCop is RP2350-only - build with './bld.sh -2 -c <HW_CONFIG>'.")
 endif()
-# The LCD of HW_CONFIG 19 (FRENS_LCD) has the same framebuffer and clock.
+# The LCDs of HW_CONFIG 19 and 20 (FRENS_LCD) have the same framebuffer and clock.
 if(GPIOHSTXD0 EQUAL 0 AND NOT FRENS_LCD)
     message(FATAL_ERROR
-        "picoRoboCop needs a board with HSTX video output or the Fruit Jam Touch Deck (HW_CONFIG 2, 5, 8, 13, 14, 15, 17, 18 or 19).")
+        "picoRoboCop needs a board with HSTX video output or an SPI LCD (HW_CONFIG 2, 5, 8, 13, 14, 15, 17, 18, 19 or 20).")
 endif()
 
 add_definitions(-DNDEBUG)
