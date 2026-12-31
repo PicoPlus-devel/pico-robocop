@@ -69,7 +69,7 @@ static const rc_romfile_t files_robocop[] = {
 }; /* 36 files */
 
 
-#define DIP_HELP(text) text ". Saving restarts game"
+#define DIP_HELP(text) text ". Restarts the game"
 #define DIP(label, text, port, mask, names, values) {label, DIP_HELP(text), port, mask, N(values), names, values}
 
 /* DEC0_COIN_SETTING */
